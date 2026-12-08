@@ -1,21 +1,20 @@
 # Random Forest Classification
 
-Customer purchase classification using an ensemble of 100 decision trees. The classifier combines tree predictions to distinguish purchase and non-purchase groups from age and estimated salary.
+An ensemble of 100 decision trees classifies customer purchases from age and estimated salary. The trees use entropy-based splitting and combine their predictions to determine the final class.
 
 ## Data and evaluation
 
-The `Social_Network_Ads.csv` dataset contains 400 observations, split into 300 training and 100 test records. The target is `Purchased` (0 or 1).
+The included `Social_Network_Ads.csv` contains 400 records. Age and estimated salary are the inputs; `Purchased` is the binary target.
 
-Entropy-based splitting with a fixed random seed.
-
-The script reports accuracy, error rate, class-0 precision and recall, and ten-fold cross-validation accuracy. Training and test decision regions are plotted with Matplotlib.
+The data is split into 300 training and 100 test observations using a stratified split. The tree-based model operates directly on the numerical features without scaling. Ten-fold stratified cross-validation uses only the training set. The held-out test set is used to report accuracy, error rate, purchase-class precision and recall, and the confusion matrix.
 
 ## Usage
 
 ```bash
-python -m pip install numpy pandas matplotlib scikit-learn
-cd "random forest"
-python "Random Forest Regression.py"
+python -m pip install -r requirements.txt
+python "random forest/Random Forest Classifier.py"
 ```
 
-*June 2022 | Machine learning fundamentals. The historical code standardises features before the split, so its evaluation is exploratory rather than an independent performance estimate.*
+The scripts print evaluation metrics and display training and test decision regions in the original feature units.
+
+Run `python -m unittest -v` to check the evaluation and plots.
